@@ -1,0 +1,10 @@
+{
+  "name": "gumbo-14-cli-project",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gumbo 14 CLI project",
+  "scripts": {
+    "dev": "npm run dev --prefix moodify",
+    "start": "node moodify/index.js"
+  }
+}

@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "nodemon index.js"
+    "stop": "for port in 3000 3001 3002 3003 3004; do lsof -ti tcp:$port | xargs kill -9 2>/dev/null; done; true",
+    "predev": "npm run stop",
+    "dev": "PORT=3000 nodemon index.js"
   },
   "keywords": [],
   "type": "module",

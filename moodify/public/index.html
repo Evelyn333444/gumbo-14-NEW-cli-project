@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moodify</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #1db954, #191414);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+
+      main {
+        width: 100%;
+        max-width: 640px;
+        background: rgba(0, 0, 0, 0.35);
+        border-radius: 16px;
+        padding: 32px;
+      }
+
+      h1 {
+        margin-top: 0;
+      }
+
+      p {
+        line-height: 1.5;
+      }
+
+      .moods {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 24px 0;
+      }
+
+      button {
+        border: none;
+        border-radius: 999px;
+        padding: 10px 18px;
+        background: #fff;
+        color: #191414;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #b3b3b3;
+      }
+
+      #results {
+        margin-top: 24px;
+      }
+
+      .song {
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+      }
+
+      .song a {
+        color: #1ed760;
+      }
+
+      .error {
+        color: #ffb3b3;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Moodify</h1>
+      <p>Pick a mood to get Spotify song recommendations.</p>
+
+      <div class="moods">
+        <button data-mood="happy">Happy</button>
+        <button data-mood="sad">Sad</button>
+        <button data-mood="energetic">Energetic</button>
+        <button data-mood="relaxed">Relaxed</button>
+        <button data-mood="romantic">Romantic</button>
+        <button data-mood="angry">Angry</button>
+        <button data-mood="focused">Focused</button>
+      </div>
+
+      <div id="results"></div>
+    </main>
+
+    <script>
+      const results = document.getElementById("results");
+
+      document.querySelectorAll("[data-mood]").forEach((button) => {
+        button.addEventListener("click", async () => {
+          const mood = button.dataset.mood;
+          results.innerHTML = `<p>Loading ${mood} songs...</p>`;
+
+          try {
+            const response = await fetch(`/api/music?mood=${mood}`);
+            const data = await response.json();
+
+            if (!response.ok) {
+              throw new Error(data.error || "Request failed");
+            }
+
+            if (!data.songs?.length) {
+              results.innerHTML = `<p>No songs found for ${mood}.</p>`;
+              return;
+            }
+
+            results.innerHTML =
+              `<h2>${data.mood} playlist</h2>` +
+              data.songs
+                .map(
+                  (song) =>
+                    `<div class="song"><strong>${song.name}</strong><br>${song.artists}<br><a href="${song.url}" target="_blank" rel="noreferrer">Open in Spotify</a></div>`
+                )
+                .join("");
+          } catch (error) {
+            results.innerHTML = `<p class="error">${error.message}</p>`;
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

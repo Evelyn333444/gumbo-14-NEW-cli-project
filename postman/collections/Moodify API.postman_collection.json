@@ -1,0 +1,45 @@
+{
+  "info": {
+    "name": "Moodify API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get music by mood",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/music?mood=happy",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "music"],
+          "query": [
+            {
+              "key": "mood",
+              "value": "happy",
+              "description": "happy, sad, energetic, relaxed, romantic, angry, focused"
+            }
+          ]
+        },
+        "description": "Returns Spotify song recommendations for the selected mood."
+      }
+    },
+    {
+      "name": "API info",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api"]
+        },
+        "description": "Check that the server is running and see the correct endpoint."
+      }
+    }
+  ]
+}
